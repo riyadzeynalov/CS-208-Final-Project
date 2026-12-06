@@ -15,4 +15,11 @@ router.get('/menu', function (req, res) {
   });
 });
 
+router.get('/about', function (req, res) {
+  res.render('about', {
+    title: 'About Us',
+    active: '/about'
+  });
+});
+
 module.exports = router;
