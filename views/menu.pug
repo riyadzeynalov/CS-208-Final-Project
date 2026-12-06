@@ -1,0 +1,69 @@
+extends layout
+
+block content
+  - const donuts = [['Classic Glazed', '$2.50'], ['Maple Bacon Bar', '$3.75'], ['Boston Cream', '$3.50'], ['Blueberry Cake', '$3.25'], ['Cinnamon Sugar Twist', '$2.75'], ['Strawberry Frosted', '$3.00'], ['Chocolate Old Fashioned', '$3.25'], ['Lemon Poppy Seed', '$3.50'], ['Dulce de Leche', '$3.75'], ['PB & J', '$3.75']]
+  - const coffee = [['Drip Coffee', '$2.25 / $2.75 / $3.25'], ['Cold Brew', '$3.50 / $4.00 / $4.50'], ['Espresso', '$3.00'], ['Americano', '$3.25 / $3.75 / $4.25'], ['Latte', '$4.25 / $4.75 / $5.25'], ['Cappuccino', '$4.25 / $4.75 / $5.25'], ['Mocha', '$4.75 / $5.25 / $5.75'], ['Vanilla Chai Latte', '$4.50 / $5.00 / $5.50']]
+  - const otherDrinks = [['Fresh Squeezed OJ', '$3.50'], ['Hot Chocolate', '$3.75'], ['Iced Tea', '$2.50'], ['Lemonade', '$2.75'], ['Milk', '$2.00'], ['Apple Cider (seasonal)', '$3.50']]
+  - const breakfast = [['Egg & Cheese Croissant', '$5.50'], ['Bacon Breakfast Sandwich', '$6.25'], ['Avocado Toast', '$5.75'], ['Yogurt Parfait', '$4.50']]
+
+  section.home-intro
+    h1 The Menu
+    p Handcrafted donuts, locally roasted coffee, and breakfast bites.
+
+  .menu-content
+    section
+      h2 Signature donuts
+      dl.menu-preview
+        each donut in donuts
+          .menu-row
+            dt= donut[0]
+            dd= donut[1]
+
+      h2 Donut holes
+      p Mix and match glazed, chocolate, or cinnamon sugar.
+      dl.menu-preview
+        .menu-row
+          dt Half dozen
+          dd $4.50
+        .menu-row
+          dt Dozen
+          dd $7.99
+
+    section
+      h2 Coffee
+      p Prices are listed small / medium / large. Espresso is a double shot.
+      dl.menu-preview
+        each drink in coffee
+          .menu-row
+            dt= drink[0]
+            dd= drink[1]
+
+      h2 Coffee add-ons
+      dl.menu-preview
+        .menu-row
+          dt Extra shot or cold foam
+          dd +$0.75 each
+        .menu-row
+          dt Flavored syrup or whipped cream
+          dd +$0.50 each
+        .menu-row
+          dt Oat, almond, or soy milk
+          dd +$0.60
+
+    section
+      h2 Other drinks
+      dl.menu-preview
+        each drink in otherDrinks
+          .menu-row
+            dt= drink[0]
+            dd= drink[1]
+
+    section
+      h2 Breakfast bites
+      dl.menu-preview
+        each item in breakfast
+          .menu-row
+            dt= item[0]
+            dd= item[1]
+
+    a.button(href='#order') Order online
