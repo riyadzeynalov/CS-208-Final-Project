@@ -187,3 +187,13 @@ a:focus-visible {
     border-top: 2px solid #f7c64a;
   }
 }
+
+.menu-content {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 36px 20px 42px;
+}
+
+.menu-content section + section {
+  margin-top: 32px;
+}
