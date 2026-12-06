@@ -1,23 +1,36 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  section.home-intro
+    h1 Downtown Donuts
+    p.home-tagline Fresh donuts. Local coffee.
+    p 123 Main Street, Downtown
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+  .home-details
+    section.shop-favorites
+      h2 Shop favorites
+
+      dl.menu-preview
+        .menu-row
+          dt Classic Glazed
+          dd $2.50
+        .menu-row
+          dt Maple Bacon Bar
+          dd $3.75
+        .menu-row
+          dt Cold Brew (small)
+          dd $3.50
+
+      a.button(href='/menu') View the full menu
+
+    section.shop-hours
+      h2 Come on in
+      p
+        | Monday–Friday
+        br
+        | 6 AM–6 PM
+      p
+        | Saturday–Sunday
+        br
+        | 7 AM–4 PM
+      a(href='tel:+15558675309') (555) 867-5309

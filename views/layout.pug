@@ -1,7 +1,26 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title= title ? title + ' | Downtown Donuts' : 'Downtown Donuts'
+    link(rel='stylesheet' href='/stylesheets/style.css')
+
   body
-    block content
+    a.skip-link(href='#main-content') Skip to content
+
+    header.site-header
+      nav.site-nav(aria-label='Main navigation')
+        a(href='/' aria-current=active === '/' ? 'page' : undefined) Home
+        a(href='/menu' aria-current=active === '/menu' ? 'page' : undefined) Menu
+        a(href='/about' aria-current=active === '/about' ? 'page' : undefined) About
+        a(href='/comments' aria-current=active === '/comments' ? 'page' : undefined) Comments
+
+    main#main-content(tabindex='-1')
+      block content
+
+    footer#order.site-footer
+      p Order online
+      a(href='https://www.ubereats.com/') Uber Eats
+      a(href='https://www.doordash.com/') DoorDash
+      a(href='https://www.grubhub.com/') Grubhub
