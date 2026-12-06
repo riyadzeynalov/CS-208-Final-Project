@@ -22,4 +22,11 @@ router.get('/about', function (req, res) {
   });
 });
 
+router.get('/comments', function (req, res) {
+  res.render('comments', {
+    title: 'Comments',
+    active: '/comments'
+  });
+});
+
 module.exports = router;

@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  section.home-intro
+    h1 Customer Comments
+    p Tell us about your visit.
+
+  .menu-content
+    section(aria-labelledby='leave-comment')
+      h2#leave-comment Leave a comment
+
+      form#comment-form(action='/api/comments' method='post')
+        p
+          label(for='comment-name') Name
+          br
+          input#comment-name(type='text' name='name' maxlength='60' autocomplete='name' required)
+
+        p
+          label(for='comment-message') Comment
+          br
+          textarea#comment-message(name='message' rows='5' maxlength='1000' aria-describedby='comment-limit' required)
+          br
+          small#comment-limit Up to 1,000 characters.
+
+        button.button(type='submit') Post comment
+
+      p#form-status(role='status')
+
+    section(aria-labelledby='recent-comments')
+      h2#recent-comments Recent comments
+      p#comments-status(role='status')
+      ul#comment-list
+      button.button#load-more(type='button' hidden) Load more
