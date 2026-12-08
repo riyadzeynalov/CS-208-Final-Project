@@ -197,3 +197,103 @@ a:focus-visible {
 .menu-content section + section {
   margin-top: 32px;
 }
+
+/* Comment form */
+#comment-form {
+  margin-top: 16px;
+  padding: 24px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+}
+
+#comment-form p {
+  margin: 0 0 18px;
+}
+
+#comment-form input,
+#comment-form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px 12px;
+  border: 1px solid #777;
+  border-radius: 5px;
+  background-color: #f7f7f7;
+  color: #000;
+  font: inherit;
+}
+
+#comment-form textarea {
+  resize: vertical;
+}
+
+#comment-form input:focus-visible,
+#comment-form textarea:focus-visible,
+button.button:focus-visible {
+  outline: 2px solid #10291d;
+  outline-offset: 3px;
+}
+
+/* Shared buttons */
+.button {
+  border: 1px solid transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.button:hover:not(:disabled) {
+  background-color: #10291d;
+  color: #f7f7f7;
+}
+
+button.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button[hidden] {
+  display: none;
+}
+
+/* Posted comments */
+#form-status,
+#comments-status {
+  margin: 12px 0;
+}
+
+#form-status:empty,
+#comments-status:empty {
+  margin: 0;
+}
+
+#comment-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+#comment-list:empty {
+  margin: 0;
+}
+
+#comment-list li {
+  padding: 16px 0;
+  border-top: 1px solid #d9d9d9;
+  overflow-wrap: anywhere;
+}
+
+#comment-list time {
+  font-size: 0.875rem;
+}
+
+#comment-list li p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  #comment-form {
+    padding: 16px;
+  }
+}
